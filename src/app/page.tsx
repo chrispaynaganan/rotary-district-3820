@@ -10,9 +10,8 @@ export default function Home() {
       <div className="mx-auto w-full max-w-378 px-5 pt-80 pb-14 md:px-10 md:pt-95 md:pb-18 xl:px-15 lg:pt-50 lg:pb-12 short:pt-36">
         <p className="font-sans text-sm text-gold italic">People of Action, District 3820</p>
         <h1 className="mt-5 font-sans text-home font-semibold text-royal lg:mt-4">
-          One District.
-          <br />
-          One Identity.
+          One District. <br />
+          One Identity.{" "}
           <span className="title-accent block text-gold">More Service.</span>
         </h1>
 

@@ -19,7 +19,7 @@ export function Hero({ title, accent, intro, photo, position, children }: { titl
       <HeroPhoto src={photo} position={position} />
       <div className="mx-auto flex w-full max-w-378 flex-col items-start gap-6 px-5 pt-82 pb-7 md:gap-7 md:px-10 md:pt-97 md:pb-12 lg:min-h-175 lg:justify-end lg:gap-8 xl:px-15 lg:pt-44 lg:pb-14 short:pt-36">
         <h1 className="font-sans text-title font-semibold text-royal">
-          {title}
+          {title}{" "}
           <span className="title-accent block text-gold">{accent}</span>
         </h1>
         <p className="max-w-155 leading-normal">{intro}</p>
