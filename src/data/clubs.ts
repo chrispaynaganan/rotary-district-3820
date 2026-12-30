@@ -49,6 +49,8 @@ export type Club = {
   /** Latest year a public source shows the club. Null when the source has no date. */
   seen: number | null;
   source?: { label: string; url: string };
+  /** The club's own website. Adds a link in the directory and on the club page. */
+  website?: string;
   chartered?: string;
   clubId?: string;
   /** Slug of the sponsoring Rotary club. */

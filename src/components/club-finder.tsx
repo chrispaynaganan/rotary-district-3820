@@ -200,6 +200,7 @@ export function ClubFinder() {
                         <p className="text-sm text-slate">{club.meeting ? `Meets ${club.meeting.day}, ${club.meeting.time}` : isRecent(club) ? "Meeting details to be confirmed by the club." : "Not yet confirmed as active. Check with the district first."}</p>
                         <div className="flex gap-6">
                           <ArrowLink href={`/clubs/${club.slug}`}>Club page</ArrowLink>
+                          {club.website && <ArrowLink href={club.website}>Club website</ArrowLink>}
                           {club.meeting && <ArrowLink href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${club.meeting.venue}, ${clubPlace(club)}`)}`}>Directions</ArrowLink>}
                         </div>
                       </div>
