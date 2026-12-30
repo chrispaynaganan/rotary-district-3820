@@ -46,7 +46,7 @@ const pages: Record<string, Info> = {
     accent: "of use",
     intro: "This is a design preview, not an official publication of Rotary International or District 3820.",
     body: [
-      "Names, figures, dates and stories are placeholders. Please don't rely on them.",
+      "Club names, governors and figures come from public sources and have not been confirmed by the district. Events, projects and stories are samples.",
       "Rotary names and marks belong to Rotary International. The district will publish its terms before launch.",
     ],
     links: [{ label: "Contact the district", href: "/our-district#contact" }],

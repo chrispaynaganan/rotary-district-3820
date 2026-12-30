@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 };
 
 const ways = [
-  { title: "Rotary clubs", text: "For professionals, business owners and community leaders who want to serve their town.", href: "/clubs#directory", link: "Find a Rotary club" },
-  { title: "Rotaract clubs", text: "For adults 18 and older, including university students and young professionals.", href: "/clubs#youth", link: "About Rotaract" },
+  { title: "Rotary clubs", text: "For professionals, business owners and community leaders who want to serve their town.", href: "/clubs?type=rotary#directory", link: "Find a Rotary club" },
+  { title: "Rotaract clubs", text: "For adults 18 and older, including university students and young professionals.", href: "/clubs?type=rotaract#directory", link: "Find a Rotaract club" },
   { title: "Interact clubs", text: "For students aged 12 to 18, usually based in a school.", href: "/clubs#youth", link: "About Interact" },
 ];
 

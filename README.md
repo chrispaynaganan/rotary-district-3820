@@ -13,7 +13,8 @@ npm run dev
 | To change | Edit |
 | --- | --- |
 | Menus, footer, stats, social links, email | `src/data/site.ts` |
-| Clubs, areas, meeting details | `src/data/clubs.ts` |
+| The club directory, meeting details | `src/data/club-list.ts` |
+| The four areas | `src/data/clubs.ts` |
 | Leaders, projects, events, documents, news | `src/data/content.ts` |
 | Form fields | `src/data/forms.ts` |
 | Colors, type sizes | `src/app/globals.css` |

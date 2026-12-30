@@ -60,7 +60,7 @@ export function Footer() {
               </ul>
             )}
             <address className="mt-4 space-y-3 text-sm not-italic">
-              <p className="italic">Laguna, Infanta, Batangas, Occidental Mindoro, Quezon, Marinduque and Bicolandia</p>
+              <p className="italic">Laguna, Infanta, Batangas, Oriental Mindoro, Quezon, Marinduque and Bicolandia</p>
               <p>
                 {site.email}
                 <br />

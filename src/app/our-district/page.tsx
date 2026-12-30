@@ -3,7 +3,7 @@ import { Hero } from "@/components/hero";
 import { LeadershipList } from "@/components/lists";
 import { ArrowLink, ButtonLink, Column, Columns, ItemTitle, NavyList, Section, SectionTitle, TextAction } from "@/components/ui";
 import { areas } from "@/data/clubs";
-import { goals } from "@/data/content";
+import { goals, leadership } from "@/data/content";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -27,8 +27,8 @@ export default function OurDistrict() {
           <SectionTitle>A message from the governor</SectionTitle>
           <p className="text-lg leading-normal lg:text-xl">The governor&apos;s message for the Rotary year goes here. Two or three short paragraphs work best: what the district is focused on, and what clubs can expect.</p>
           <div>
-            <ItemTitle as="p">Name to be confirmed</ItemTitle>
-            <p className="mt-1">District Governor, Rotary year {site.rotaryYear}</p>
+            <ItemTitle as="p">{leadership[site.rotaryYear]["District Governor"]}</ItemTitle>
+            <p className="mt-1">District Governor, Rotary year {site.rotaryYear}. Member of the Rotary Club of Atimonan Sunrise.</p>
           </div>
           <div className="flex flex-wrap gap-x-8 gap-y-3">
             <ArrowLink href="/news#letter">Governor&apos;s Monthly Letter</ArrowLink>

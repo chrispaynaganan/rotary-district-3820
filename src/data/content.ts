@@ -10,9 +10,9 @@ export const roles = [
 
 /** Names by Rotary year. Add a name against a title to publish it. */
 export const leadership: Record<string, Partial<Record<(typeof roles)[number]["title"], string>>> = {
-  "2026–27": {},
-  "2025–26": {},
-  "2024–25": {},
+  "2026–27": { "District Governor": "Eric B. Santos" },
+  "2025–26": { "District Governor": "Jeremie S. Lo" },
+  "2024–25": { "District Governor": "Arnold Mendoza" },
 };
 
 export const goals = [

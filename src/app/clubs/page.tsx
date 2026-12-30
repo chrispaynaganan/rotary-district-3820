@@ -7,13 +7,13 @@ import { ButtonLink, ItemTitle, Section, SectionTitle } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Clubs",
-  description: "Find a Rotary, Rotaract or Interact club in Laguna, Batangas, Quezon, Marinduque, Occidental Mindoro and Bicolandia.",
+  description: "Find a Rotary, Rotaract or Interact club in Laguna, Batangas, Quezon, Marinduque, Oriental Mindoro and Bicolandia.",
 };
 
 export default function Clubs() {
   return (
     <>
-      <Hero title="Find a Rotary" accent="club near you" intro="Search by city, province or club name. Every club in the directory has a page for its meeting details and projects." photo="/photos/volunteers.jpg">
+      <Hero title="Find a Rotary" accent="club near you" intro="Search by city, province or club name. The directory lists Rotary and Rotaract clubs across the district." photo="/photos/volunteers.jpg">
         <Suspense fallback={<div className="h-12" />}>
           <ClubSearch />
         </Suspense>
@@ -36,7 +36,7 @@ export default function Clubs() {
             <ItemTitle gold>Interact</ItemTitle>
             <p className="leading-normal">For students aged 12 to 18, sponsored by a local Rotary club and based in a school or community.</p>
           </div>
-          <ButtonLink href="/submit/message">Ask about a youth club</ButtonLink>
+          <ButtonLink href="/clubs?type=rotaract#directory">See Rotaract clubs</ButtonLink>
         </div>
         <div className="relative aspect-4/3">
           <Image src="/photos/students.jpg" alt="Volunteers hand school bags to students in uniform" fill sizes="(min-width: 64rem) 45vw, 100vw" className="object-cover" />

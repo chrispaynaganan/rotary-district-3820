@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         {site.isPreview && (
           <p className="no-print bg-navy px-5 py-2 text-center font-sans text-xs text-white">
-            Design preview, not an official District 3820 site. Names, numbers, dates and stories are placeholders.
+            Design preview, not an official District 3820 site. Club details need confirming, and events and stories are samples.
           </p>
         )}
         <Header />

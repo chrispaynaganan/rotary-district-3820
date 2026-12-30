@@ -3,14 +3,18 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { areas, clubs, type AreaId, type Club } from "@/data/clubs";
+import { areas, clubName, clubPlace, clubs, isRecent, type Club } from "@/data/clubs";
 import { MAP_HEIGHT, MAP_WIDTH, provinces } from "@/data/map";
 import { FilterTabs } from "./filter-tabs";
 import { ArrowLink, ItemTitle, buttonClass } from "./ui";
 
 const ALL = "All areas";
 
+const types = ["All clubs", "Rotary", "Rotaract"] as const;
+const PAGE = 10;
+
 function distance(a: { lat: number; lng: number }, b: Club) {
+  if (b.lat === undefined || b.lng === undefined) return Infinity;
   const x = (b.lng - a.lng) * Math.cos((((a.lat + b.lat) / 2) * Math.PI) / 180);
   return Math.hypot(x, b.lat - a.lat) * 111;
 }
@@ -69,6 +73,9 @@ export function ClubSearch() {
   );
 }
 
+/** Lets people type "Binan" or "Los Banos" without the ñ. */
+const plain = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
 function readNear() {
   try {
     return JSON.parse(sessionStorage.getItem("near") ?? "null") as { lat: number; lng: number } | null;
@@ -84,18 +91,34 @@ export function ClubFinder() {
   const q = params.get("q")?.toLowerCase() ?? "";
   const [picked, setPicked] = useState(clubs[0].slug);
 
-  const setArea = (id: AreaId | null) => router.replace(id ? `/clubs?area=${id}` : "/clubs", { scroll: false });
+  const type = types.find((t) => t.toLowerCase() === params.get("type")) ?? "All clubs";
+  const [expanded, setExpanded] = useState(false);
+
+  /** Changes one filter and keeps the others. */
+  function setFilter(name: "area" | "type", value: string | null) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(name, value);
+    else next.delete(name);
+    setExpanded(false);
+    router.replace(next.size ? `/clubs?${next}` : "/clubs", { scroll: false });
+  }
+  const setArea = (id: string | null) => setFilter("area", id);
 
   const near = params.get("near") && typeof window !== "undefined" ? readNear() : null;
   const results = clubs.filter((club) => {
-    const areaName = areas.find((a) => a.id === club.area)!.name;
-    return (!area || club.area === area.id) && (!q || `${club.name} ${club.city} ${club.province} ${areaName}`.toLowerCase().includes(q));
+    const areaName = areas.find((a) => a.id === club.area)?.name ?? "";
+    const text = plain(`${clubName(club)} ${clubPlace(club)} ${areaName}`);
+    return (!area || club.area === area.id) && (type === "All clubs" || club.type === type) && plain(q).split(/\s+/).every((word) => text.includes(word));
   });
-  if (near) results.sort((a, b) => distance(near, a) - distance(near, b));
+  if (near) results.sort((a, b) => distance(near, a) - distance(near, b) || 0);
   const selected = results.find((club) => club.slug === picked) ?? results[0];
+  const shown = expanded ? results : results.slice(0, PAGE);
+  if (selected && !shown.includes(selected)) shown.push(selected);
+  const pins = [...new Map(results.filter((club) => club.pin).map((club) => [club.pin!.join(), club])).values()];
 
   return (
     <>
+      <FilterTabs label="Filter clubs by type" options={types} value={type} onChange={(value) => setFilter("type", value === "All clubs" ? null : value.toLowerCase())} />
       <FilterTabs
         label="Filter clubs by area"
         options={[ALL, ...areas.map((a) => a.name)]}
@@ -120,16 +143,21 @@ export function ClubFinder() {
                   </path>
                 );
               })}
+              {pins.map((club) => (
+                <circle key={club.slug} cx={club.pin![0]} cy={club.pin![1]} r={5} onClick={() => setPicked(club.slug)} className="cursor-pointer fill-white stroke-navy">
+                  <title>{club.town}</title>
+                </circle>
+              ))}
             </svg>
-            {selected && (
+            {selected?.pin && (
               <div
                 className="pointer-events-none absolute"
                 style={{ left: `${(selected.pin[0] / MAP_WIDTH) * 100}%`, top: `${(selected.pin[1] / MAP_HEIGHT) * 100}%` }}
               >
                 <span className="absolute size-4 -translate-1/2 rounded-full border-4 border-gold bg-white shadow" />
                 <span className="squircle absolute bottom-3 left-3 rounded-xl bg-white px-3 py-2 whitespace-nowrap shadow-lg shadow-navy/20">
-                  <span className="block font-sans text-sm font-semibold text-royal">{selected.name.replace("Rotary Club of ", "")}</span>
-                  <span className="block text-sm">{selected.city}</span>
+                  <span className="block font-sans text-sm font-semibold text-royal">{selected.shortName}</span>
+                  <span className="block text-sm">{selected.type}, {selected.town}</span>
                 </span>
               </div>
             )}
@@ -152,29 +180,27 @@ export function ClubFinder() {
           </p>
           {results.length === 0 ? (
             <div className="space-y-4 border-t border-hairline py-6">
-              <p>No clubs listed here yet. The directory is a sample until the district shares its full list.</p>
+              <p>No clubs match. Try another town, or show every club.</p>
               <Link href="/clubs" scroll={false} className={buttonClass("secondary")}>
                 Show all clubs
               </Link>
             </div>
           ) : (
             <ul>
-              {results.map((club) => {
+              {shown.map((club) => {
                 const open = club.slug === selected?.slug;
                 return (
                   <li key={club.slug} className="border-b border-hairline">
                     <button type="button" aria-expanded={open} onClick={() => setPicked(club.slug)} className="flex w-full flex-col items-start gap-1.5 py-5 text-left">
-                      <ItemTitle as="p">{club.name}</ItemTitle>
-                      <span>
-                        {club.city}, {club.province}
-                      </span>
+                      <ItemTitle as="p">{clubName(club)}</ItemTitle>
+                      <span>{clubPlace(club)}</span>
                     </button>
                     {open && (
                       <div className="flex flex-col gap-3 pb-5">
-                        <p className="text-sm text-slate">{club.meeting.day ? `Meets ${club.meeting.day}, ${club.meeting.time}` : "Meeting details to be confirmed by the club."}</p>
+                        <p className="text-sm text-slate">{club.meeting ? `Meets ${club.meeting.day}, ${club.meeting.time}` : isRecent(club) ? "Meeting details to be confirmed by the club." : "Not yet confirmed as active. Check with the district first."}</p>
                         <div className="flex gap-6">
                           <ArrowLink href={`/clubs/${club.slug}`}>Club page</ArrowLink>
-                          <ArrowLink href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(club.meeting.venue ?? `${club.city}, ${club.province}`)}`}>Directions</ArrowLink>
+                          {club.meeting && <ArrowLink href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${club.meeting.venue}, ${clubPlace(club)}`)}`}>Directions</ArrowLink>}
                         </div>
                       </div>
                     )}
@@ -183,6 +209,17 @@ export function ClubFinder() {
               })}
             </ul>
           )}
+          {results.length > PAGE && (
+            <button type="button" onClick={() => setExpanded(!expanded)} className={`mt-6 ${buttonClass("secondary")}`}>
+              {expanded ? "Show fewer" : `Show all ${results.length}`}
+            </button>
+          )}
+          <p className="mt-6 text-sm leading-normal text-slate">
+            This directory is incomplete. It lists clubs found in public sources as of December 2026.{" "}
+            <Link href="/submit/club-update" className="underline underline-offset-4">
+              Add or correct a club
+            </Link>
+          </p>
         </div>
       </div>
     </>

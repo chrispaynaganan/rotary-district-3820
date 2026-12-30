@@ -59,7 +59,7 @@ export const nav: NavItem[] = [
       { label: "Find a Club", href: "/clubs" },
       { label: "Club Directory", href: "/clubs#directory" },
       { label: "Club Map", href: "/clubs#map" },
-      { label: "Rotaract Clubs", href: "/clubs#youth" },
+      { label: "Rotaract Clubs", href: "/clubs?type=rotaract#directory" },
       { label: "Interact Clubs", href: "/clubs#youth" },
       { label: "Assistant Governors", href: "/our-district#areas" },
     ],
@@ -136,7 +136,7 @@ export const footerColumns = [
     links: [
       { label: "Find a Club", href: "/clubs" },
       { label: "Club Directory", href: "/clubs#directory" },
-      { label: "Rotaract Clubs", href: "/clubs#youth" },
+      { label: "Rotaract Clubs", href: "/clubs?type=rotaract#directory" },
       { label: "Interact Clubs", href: "/clubs#youth" },
       { label: "Assistant Governors", href: "/our-district#areas" },
     ],
@@ -162,16 +162,19 @@ export const footerColumns = [
   },
 ];
 
-/** Placeholder figures from the design. Replace with the district's own. */
+/**
+ * Clubs and members: undated Rotary Philippines microsite, yeaps.com/rotaryphilippinesdigitaltransformation/district3820
+ * Rotaract: Rotaract Philippines, February 2022. Confirm all with the district before launch.
+ */
 export const stats = [
-  { value: "1,234", label: ["District", "Clubs"] },
-  { value: "15,234", label: ["Active", "Members"] },
-  { value: "768", label: ["Rotaract &", "Interact Clubs"] },
-  { value: "2,567", label: ["Service", "Projects"] },
+  { value: "129", label: ["Rotary", "Clubs"] },
+  { value: "4,097", label: ["Rotary", "Members"] },
+  { value: "115", label: ["Rotaract", "Clubs"] },
+  { value: "4", label: ["District", "Areas"] },
 ];
 
 export const programs = [
-  { label: "Rotaract", href: "/clubs#youth" },
+  { label: "Rotaract", href: "/clubs?type=rotaract#directory" },
   { label: "Interact", href: "/clubs#youth" },
   { label: "RYLA", href: "/events#youth" },
   { label: "Youth Exchange", href: "/events#youth" },
