@@ -47,7 +47,7 @@ export default async function ClubPage({ params }: Props) {
         intro={`${clubPlace(club)}. ${area ? `Part of the ${area.name} area of District 3820.` : "Part of District 3820. Its area is to be confirmed."}`}
         photo={club.type === "Rotaract" ? "/photos/tree-planting.jpg" : "/photos/volunteers.jpg"}
       >
-        {club.website && <ButtonLink href={club.website}>Go to club website</ButtonLink>}
+        {club.website && <ButtonLink href={club.website} newTab>Go to club website</ButtonLink>}
         <ButtonLink href="/membership#interest" variant={club.website ? "secondary" : "primary"}>
           Ask to visit
         </ButtonLink>

@@ -13,15 +13,17 @@ export function buttonClass(variant: keyof typeof styles = "primary") {
   return `${base} ${styles[variant]}`;
 }
 
-export function ButtonLink({ variant = "primary", href, children }: { variant?: keyof typeof styles; href: string; children: ReactNode }) {
-  return isPlain(href) ? (
-    <a href={href} className={buttonClass(variant)}>
+const tab = { target: "_blank", rel: "noopener" };
+
+/** Tells screen reader users before they leave the page. */
+const TabHint = () => <span className="sr-only"> (opens in a new tab)</span>;
+
+export function ButtonLink({ variant = "primary", href, newTab, children }: { variant?: keyof typeof styles; href: string; newTab?: boolean; children: ReactNode }) {
+  return (
+    <SmartLink href={href} {...(newTab && tab)} className={buttonClass(variant)}>
       {children}
-    </a>
-  ) : (
-    <Link href={href} className={buttonClass(variant)}>
-      {children}
-    </Link>
+      {newTab && <TabHint />}
+    </SmartLink>
   );
 }
 
@@ -34,10 +36,11 @@ export function SmartLink({ href, ...props }: ComponentProps<"a"> & { href: stri
   return isPlain(href) ? <a href={href} {...props} /> : <Link href={href} {...props} />;
 }
 
-export function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
+export function ArrowLink({ href, newTab, children }: { href: string; newTab?: boolean; children: ReactNode }) {
   return (
-    <SmartLink href={href} className="group -my-2 inline-flex items-center gap-2 py-2 underline-offset-4 hover:underline">
+    <SmartLink href={href} {...(newTab && tab)} className="group -my-2 inline-flex items-center gap-2 py-2 underline-offset-4 hover:underline">
       {children}
+      {newTab && <TabHint />}
       <svg
         aria-hidden
         viewBox="0 0 12 12"
