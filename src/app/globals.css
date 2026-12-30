@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wght.css";
+@import "@fontsource-variable/archivo/wght-italic.css";
+@import "@fontsource/gelasio/400.css";
+@import "@fontsource/gelasio/400-italic.css";
+
+@custom-variant short (@media (max-height: 30rem));
+
+@theme {
+  --color-royal: #0b3880;
+  --color-gold: #f2a618;
+  --color-gold-deep: #d08d0e;
+  --color-navy: #01172e;
+  --color-slate: #5d646f;
+  --color-hairline: #e4e4e4;
+  --color-mist: #eef1f6;
+  --color-area-laguna: #5b7fbf;
+
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: Georgia, Gelasio, ui-serif, serif;
+
+  --text-home: clamp(3.25rem, 0.9rem + 10.4vw, 6.875rem);
+  --text-home--line-height: 1.08;
+  --text-home--letter-spacing: -0.04em;
+  --text-title: clamp(2.5rem, 1.1rem + 6.4vw, 6rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.04em;
+  --text-section: clamp(2rem, 1.7rem + 1.3vw, 3rem);
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.03em;
+  --text-item: 1.375rem;
+  --text-item--line-height: 1.25;
+  --text-item--letter-spacing: -0.01em;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    background: #ffffff;
+    scroll-padding-top: 7rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-serif);
+    color: rgb(0 0 0 / 0.8);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-royal);
+    outline-offset: 3px;
+  }
+
+  .on-navy :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+/* The italic gold line runs slightly larger than the blue one, as in the design. */
+@utility title-accent {
+  font-size: 1.05em;
+  font-style: italic;
+}
+
+/* Hero photos dissolve into the white page so the title always sits on white. */
+@utility photo-fade {
+  mask-image: linear-gradient(190deg, black 46%, transparent 84%);
+
+  @variant md {
+    mask-image: linear-gradient(193deg, black 45%, transparent 74%);
+  }
+
+  @variant lg {
+    mask-image: linear-gradient(242deg, black 15%, transparent 52%);
+  }
+
+  @variant xl {
+    mask-image: linear-gradient(242deg, black 26%, transparent 64%);
+  }
+}
+
+@utility hero-floor {
+  background-image: linear-gradient(200deg, transparent 58%, white 86%);
+}
+
+/* Home carries figures at the bottom right, so its photo clears earlier. */
+@utility home-floor {
+  background-image: linear-gradient(to top, white 38%, transparent 62%);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Softer corners where the browser supports them; plain rounding elsewhere. */
+@utility squircle {
+  @supports (corner-shape: squircle) {
+    corner-shape: squircle;
+    border-radius: 1.125rem !important;
+  }
+}
+
+.drawer {
+  transform: translateX(100%);
+  transition:
+    transform 320ms var(--ease-drawer),
+    overlay 320ms allow-discrete,
+    display 320ms allow-discrete;
+}
+
+.drawer[open] {
+  transform: translateX(0);
+
+  @starting-style {
+    transform: translateX(100%);
+  }
+}
+
+.drawer::backdrop {
+  background: rgb(1 23 46 / 0.45);
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
